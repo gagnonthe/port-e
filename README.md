@@ -1,6 +1,8 @@
-Application Progressive Web App (PWA) de surveillance audio avec détection de notes musicales en temps réel (portier intelligent).
+# Portée
 
-## 🎯 Fonctionnalités
+Application web progressive (PWA) de surveillance audio avec détection de notes musicales en temps réel (portier intelligent).
+
+## Fonctionnalités
 
 - **Dashboard (Portier)** : Affiche la note musicale détectée en temps réel (ex: A4, C#3), la fréquence et l'écart en cents
 - **Moniteur Audio** : Capture et analyse l'audio, détecte la hauteur (pitch) et calcule la note en temps réel
@@ -8,7 +10,7 @@ Application Progressive Web App (PWA) de surveillance audio avec détection de n
 - **PWA** : Installation possible sur mobile et desktop
 - **Analyse audio** : Détection de hauteur (pitch) par autocorrélation, mappage en notes musicales
 
-## 📱 Structure
+## Structure
 
 ```
 portee/
@@ -26,7 +28,7 @@ portee/
 └── package.json
 ```
 
-## 🚀 Installation
+## Installation
 
 1. Installer les dépendances :
 ```bash
@@ -44,7 +46,7 @@ npm start
 
 Le dashboard affiche la note détectée (ex: A4), la fréquence (Hz) et l'écart en cents.
 
-## 💡 Utilisation
+## Utilisation
 
 ### Dashboard (Appareil principal)
 1. Ouvrir http://localhost:3000
@@ -57,7 +59,7 @@ Le dashboard affiche la note détectée (ex: A4), la fréquence (Hz) et l'écart
 3. Cliquer sur le bouton pour démarrer l'analyse
 4. Le score sera envoyé au dashboard automatiquement
 
-## 🔧 Technologies
+## Technologies
 
 - **Frontend** : HTML5, CSS3, JavaScript (Vanilla)
 - **Backend** : Node.js, Express
@@ -66,7 +68,7 @@ Le dashboard affiche la note détectée (ex: A4), la fréquence (Hz) et l'écart
 - **PWA** : Service Worker, Web App Manifest
 - **QR Code** : QRCode.js
 
-## 🎵 Détection de note (pitch)
+## Détection de note (pitch)
 
 La détection de note utilise une autocorrélation simple sur le signal temporel pour estimer la fréquence fondamentale, puis convertit la fréquence en note MIDI (base A4=440Hz) et calcule l'écart en cents.
 
@@ -75,19 +77,11 @@ Affichage :
 - Fréquence (Hz)
 - Écart en cents (positif = au-dessus de la note, négatif = en-dessous)
 
-## 🌐 Déploiement
+## Déploiement
 
 ### Déploiement sur Render (recommandé)
 
-1) Poussez votre code sur GitHub (si ce n'est pas déjà fait)
-```bash
-git remote add origin https://github.com/<votre-compte>/<votre-repo>.git
-git add .
-git commit -m "Initial commit Portée PWA"
-git push -u origin main
-```
-
-2) Sur https://render.com
+Sur https://render.com
 - Créez un nouveau "Web Service" à partir de votre repo
 - Type: Web Service
 - Runtime: Node
@@ -100,7 +94,7 @@ git push -u origin main
 
 Le serveur expose `/config.js` qui injecte `window.PORTER_CONFIG`. Sur Render, définissez la variable d'environnement `PUBLIC_SERVER_URL` (ex: `https://portee.onrender.com`). Les clients utiliseront cette URL pour le socket et pour le lien/QR du moniteur. Sans cette variable, l'origine de la page est utilisée.
 
-3) Option (Infra as Code): Render lira `render.yaml` automatiquement si vous l'activez
+Option (Infra as Code): Render lira `render.yaml` automatiquement si vous l'activez
 
 Une fois déployé, ouvrez l'URL Render et testez:
 - Page Dashboard: `/`
@@ -108,6 +102,6 @@ Une fois déployé, ouvrez l'URL Render et testez:
 
 WebSockets (Socket.IO) sont supportés sur Render; assurez-vous d'utiliser un Web Service (pas un Static Site).
 
-## 📝 License
+## License
 
 ISC
