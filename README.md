@@ -92,7 +92,7 @@ Sur https://render.com
 
 4) (Optionnel) Forcer l'URL serveur côté client
 
-Le serveur expose `/config.js` qui injecte `window.PORTER_CONFIG`. Sur Render, définissez la variable d'environnement `PUBLIC_SERVER_URL` (ex: `https://portee.onrender.com`). Les clients utiliseront cette URL pour le socket et pour le lien/QR du moniteur. Sans cette variable, l'origine de la page est utilisée.
+Le serveur expose `/config.js` qui injecte `window.PORTER_CONFIG`. Sur Render, définissez la variable d'environnement `PUBLIC_SERVER_URL` (ex: `https://port-e.onrender.com`). Les clients utiliseront cette URL pour le socket et pour le lien/QR du moniteur. Sans cette variable, l'origine de la page est utilisée.
 
 Option (Infra as Code): Render lira `render.yaml` automatiquement si vous l'activez
 
