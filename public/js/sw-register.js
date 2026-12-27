@@ -1,12 +1,15 @@
-// Service Worker registration
+// Enregistrement du service worker + mise à jour forcée quand une
+// nouvelle version prend le contrôle (rechargement unique).
 if ('serviceWorker' in navigator) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded) return;
+        reloaded = true;
+        window.location.reload();
+    });
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
-            .then(registration => {
-                console.log('Service Worker enregistré:', registration.scope);
-            })
-            .catch(error => {
-                console.log('Erreur Service Worker:', error);
-            });
+            .then((registration) => registration.update())
+            .catch((error) => console.log('Service worker non enregistré :', error));
     });
 }

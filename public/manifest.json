@@ -1,14 +1,1 @@
-{
-  "name": "Portée",
-  "short_name": "Portée",
-  "description": "Application PWA de surveillance audio connectée.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#111827",
-  "orientation": "portrait-primary",
-  "icons": [],
-  "categories": ["utilities", "productivity"],
-  "lang": "fr",
-  "dir": "ltr"
-}
+{"background_color":"#f6efdc","categories":["music","utilities"],"description":"Le téléphone près du piano détecte les notes, le dashboard les affiche sur la portée et sert d'accordeur.","dir":"ltr","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"/icons/icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"/icons/icon-maskable.svg","type":"image/svg+xml"}],"lang":"fr","name":"Portée — détecteur de notes de piano","orientation":"portrait-primary","scope":"/","short_name":"Portée","start_url":"/","theme_color":"#f6efdc"}
